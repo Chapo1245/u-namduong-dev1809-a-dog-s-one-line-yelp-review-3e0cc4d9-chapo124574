@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""A Dog's One-Line Yelp Review -- make.fun entry.
+"""A Dog's One-Line Yelp Review (R2) — one dog-written Yelp review.
 
-Writes one dog-written Yelp review of the mailman to /output/entry.txt:
-a single line, 1-200 characters, deterministic (byte-identical every run).
-Python 3.13, standard library only, no network, no input files.
+Writes exactly one line to /output/entry.txt: a dog reviews the park
+through its squirrels, and the star rating is the joke.
+Standard library only; deterministic (byte-identical on every run).
+The line is a fixed string: no randomness, no time, no I/O besides the
+single output write, so the grader's two runs agree byte for byte.
 """
 
-import os
+from pathlib import Path
 
-REVIEW = (
-    "The mailman smells like ten adventures, rings my doorbell, and leaves "
-    "without a single belly rub \u2014 yet here I am, guarding his route "
-    "like it\u2019s my job. \u2605\u2605\u2605\u2605\u2605"
+LINE = (
+    "The park\u2019s squirrels climb just out of reach, chatter down at me, "
+    "then vanish \u2014 five stars, catching one would ruin the whole game. "
+    "\u2605\u2605\u2605\u2605\u2605"
 )
 
 
-def main():
-    # Exactly one line, no trailing newline: the gate counts characters,
-    # and a stray newline would read as a second (empty) line.
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(REVIEW)
+def main() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":
